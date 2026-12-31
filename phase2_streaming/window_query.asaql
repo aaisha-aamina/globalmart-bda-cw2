@@ -1,0 +1,21 @@
+-- Task 2.2: 10-second tumbling windows by category (Azure Stream Analytics)
+-- Input alias:  shopping-events  (Event Hubs, simulated events)
+-- Output alias: streaming-sink   (ADLS Gen2, one JSON object per line)
+
+SELECT
+    category,
+    DATEADD(second, -10, System.Timestamp()) AS WindowStart,
+    System.Timestamp() AS WindowEnd,
+    COUNT(*) AS EventVolume,
+    -- Normalised customer satisfaction: -1 (low) to 1 (high)
+    AVG(CAST(metric_value AS float)) AS AvgMetricValue,
+    -- Simulated page response time in milliseconds
+    MAX(CAST(latency_ms AS bigint)) AS MaxLatencyMs,
+    'simulated' AS DataOrigin
+INTO
+    [streaming-sink]
+FROM
+    [shopping-events] TIMESTAMP BY event_timestamp
+GROUP BY
+    category,
+    TUMBLINGWINDOW(second, 10)
