@@ -23,10 +23,13 @@ def get_setting(name):
     return value
 
 
-def get_container():
-    """Connect to the products container and check its partition key."""
+def get_container(key_name="COSMOS_KEY"):
+    """Connect to the products container and check its partition key.
+
+    COSMOS_KEY can change data. COSMOS_READ_KEY can only read it.
+    """
     client = CosmosClient(get_setting("COSMOS_ENDPOINT"),
-                          credential=get_setting("COSMOS_KEY"))
+                          credential=get_setting(key_name))
     container = client.get_database_client(DATABASE).get_container_client(
         CONTAINER)
     paths = container.read()["partitionKey"]["paths"]

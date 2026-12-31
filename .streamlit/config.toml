@@ -1,0 +1,13 @@
+# Settings for the local dashboard. No secrets belong in this file.
+[server]
+address = "localhost"  # only this computer can open the dashboard
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"  # hide the Deploy button
+
+[theme]
+base = "light"
+primaryColor = "#257de0"
