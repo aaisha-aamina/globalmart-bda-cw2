@@ -12,7 +12,8 @@ import cosmos_load as loader  # noqa: E402
 
 
 def make_rows(count):
-    return [{"product_id": str(n), "category": "Laptops" if n % 4 else "Tablets",
+    return [{"product_id": str(n),
+             "category": "Laptops" if n % 4 else "Tablets",
              "primary_metric": 10.5 + n, "secondary_metric": 3.0,
              "target_label": n % 2, "ProductBrand": "Sony",
              "record_id": f"row-{n}"} for n in range(count)]

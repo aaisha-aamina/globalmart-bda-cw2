@@ -1,0 +1,47 @@
+{
+  "measured_utc": "2026-12-31T15:49:35Z",
+  "product_id": "11422",
+  "low_satisfaction": 2,
+  "physical_partitions": 1,
+  "results": {
+    "(a) Point read": {
+      "documents": 1,
+      "ru_each_run": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ru_median": 1.0,
+      "ru_per_document": 1.0,
+      "median_ms": 176.6
+    },
+    "(b) Single-partition query": {
+      "documents": 1,
+      "ru_each_run": [
+        2.82,
+        2.82,
+        2.82,
+        2.82,
+        2.82
+      ],
+      "ru_median": 2.82,
+      "ru_per_document": 2.82,
+      "median_ms": 173.5
+    },
+    "(c) Cross-partition query": {
+      "documents": 410,
+      "ru_each_run": [
+        13.3,
+        13.2,
+        13.3,
+        13.3,
+        13.3
+      ],
+      "ru_median": 13.3,
+      "ru_per_document": 0.032,
+      "median_ms": 190.8
+    }
+  }
+}
