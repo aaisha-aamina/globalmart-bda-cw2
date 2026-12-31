@@ -1,0 +1,11 @@
+// Task 2.3: list each low-satisfaction alert once (Application Insights)
+traces
+| where message startswith "LOW_SATISFACTION_ALERT"
+| extend details = parse_json(substring(message, strlen("LOW_SATISFACTION_ALERT ")))
+| summarize first_logged = min(timestamp), times_logged = count()
+    by alert_id = tostring(details.alert_id),
+       category = tostring(details.category),
+       avg_metric_value = todouble(details.avg_metric_value),
+       event_volume = toint(details.event_volume),
+       max_latency_ms = toint(details.max_latency_ms)
+| order by alert_id asc

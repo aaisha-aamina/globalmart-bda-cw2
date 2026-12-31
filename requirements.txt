@@ -2,3 +2,4 @@ pyspark==3.5.7
 delta-spark==3.3.2
 python-dotenv==1.2.5
 azure-eventhub==5.15.1
+azure-functions==1.26.0
