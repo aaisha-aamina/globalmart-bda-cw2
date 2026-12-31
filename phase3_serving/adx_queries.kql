@@ -1,0 +1,61 @@
+// Task 3.2: KQL queries on the 9,000 cleaned records in ElectronicsSales.
+// Run one query at a time in Azure Data Explorer (ADX).
+//
+// GENERATED DATA: event_timestamp is simulated (seed 20521439) and
+// summary_context is a sentence built from native fields. The dataset has
+// no real dates and no customer reviews.
+
+// Record count after loading (count_distinct is exact)
+ElectronicsSales
+| summarize imported_records = count(),
+            different_records = count_distinct(record_id),
+            different_products = count_distinct(product_id),
+            first_date = min(event_timestamp),
+            last_date = max(event_timestamp)
+
+// Query 1 (aggregation): price and satisfaction in each category
+// Price is in the currency units published by Kaggle, which are not named.
+ElectronicsSales
+| where primary_metric > 0 and secondary_metric between (1 .. 5)
+| summarize records = count(),
+            p95 = percentile(primary_metric, 95),
+            satisfaction = avg(secondary_metric)
+    by category
+| project category, records,
+          p95_price_published_units = round(p95, 2),
+          mean_satisfaction_1_to_5 = round(satisfaction, 3)
+| order by category asc
+
+// Query 2 (search): sentences that mention Apple or Tablets
+// has_any looks for whole words in the term index, ignoring capitals.
+ElectronicsSales
+| where summary_context has_any ("Apple", "Tablets")
+| summarize records = count(), example_sentence = take_any(summary_context)
+    by product_brand, category
+| order by product_brand asc, category asc
+
+// Query 2b (how the term index works): whole words and parts of words
+// "Smart" is a word in "Smart Watches", but only part of "Smartphones".
+ElectronicsSales
+| summarize has_smart = countif(summary_context has "Smart"),
+            contains_smart = countif(summary_context contains "Smart"),
+            smart_watches = countif(category == "Smart Watches"),
+            smartphones = countif(category == "Smartphones")
+
+// Query 3 (time series): records per simulated day in each category
+ElectronicsSales
+| summarize records = count() by bin(event_timestamp, 1d), category
+| order by event_timestamp asc, category asc
+| render timechart with (title = "Records per simulated day (seed 20521439)",
+                         xtitle = "Simulated date (UTC)", ytitle = "Records")
+
+// Extra (anomaly detection): days with an unusual number of records
+// The dates are simulated, so a flagged day is chance, not a real event.
+ElectronicsSales
+| make-series records = count() default = 0
+    on event_timestamp from datetime(2026-10-01) to datetime(2026-12-30)
+    step 1d
+| extend (flag, score, expected) =
+    series_decompose_anomalies(records, 1.5, -1, "linefit")
+| render anomalychart with (anomalycolumns = flag,
+    title = "Daily records and unusual days (simulated dates)")

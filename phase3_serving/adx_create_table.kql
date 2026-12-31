@@ -1,0 +1,15 @@
+// Task 3.2: create the table before loading data/processed/electronics_silver.csv
+// Setting the types here stops ADX guessing that product_id is a number.
+.create table ElectronicsSales (
+    record_id: string,
+    product_id: string,
+    category: string,
+    product_brand: string,
+    primary_metric: real,
+    secondary_metric: real,
+    target_label: int,
+    event_timestamp: datetime,
+    summary_context: string,
+    event_timestamp_origin: string,
+    summary_context_origin: string
+)
