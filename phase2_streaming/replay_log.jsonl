@@ -1,0 +1,1 @@
+{"replay_start_utc": "2026-12-31T07:19:43.531Z", "origin": "simulated", "seed": 20521439, "timestamp_rule": "replay_start_utc + event number / rate", "rate_per_second": 10, "planned": 3000, "sent": 3000, "failed": 0, "stopped_early": false}
