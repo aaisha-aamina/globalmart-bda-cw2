@@ -1,0 +1,37 @@
+# Task 4.3: check the code every time it is pushed to GitHub.
+# No keys are needed: the tests use pretend versions of the Azure services.
+name: Evaluate
+
+on:
+  push:
+
+permissions:
+  contents: read  # the workflow can read the code but not change it
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install packages (Spark is not needed for these tests)
+        run: |
+          grep -v spark requirements.txt > ci_requirements.txt
+          pip install -r ci_requirements.txt
+
+      - name: Lint Python with ruff
+        run: ruff check .
+
+      - name: Test the JSON schema, grounding rules and prompt script
+        run: python -m unittest tests/test_llm_inference.py -v
+
+      - name: Run every test
+        run: python -m unittest discover tests
