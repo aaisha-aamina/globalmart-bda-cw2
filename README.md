@@ -9,7 +9,7 @@ Coursework 2 for 6DATA006W.1 Big Data Analytics, University of Westminster.
 | Student ID | 20521439 |
 | Terminal digit (D0) | 9 |
 | Track | ODD: Consumer Electronics Sales |
-| Video | To be added |
+| Video | [Demo video, 2 min 49 s](https://universityofwestminster-my.sharepoint.com/:v:/r/personal/w2052143_westminster_ac_uk/_layouts/15/stream.aspx?id=%2Fpersonal%2Fw2052143_westminster_ac_uk%2FDocuments%2FGlobalMart%20demo.mp4&share=cQqsqFEEkpauTY8-QKeSTjuGEgUDCLMZkRmBSht6wNz83tEetg) (University of Westminster sign-in needed) |
 
 The project turns one Kaggle file into a lakehouse, a live stream, a product
 database with a dashboard, and a checked machine learning and AI summary step.
