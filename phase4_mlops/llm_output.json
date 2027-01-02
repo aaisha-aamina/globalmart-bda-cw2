@@ -1,0 +1,123 @@
+{
+  "created_utc": "2027-01-02T09:36:37+00:00",
+  "model": "gpt-4.1-mini",
+  "attempts": 1,
+  "total_tokens": 1308,
+  "checks_passed": true,
+  "facts_supplied": {
+    "category": "Smartphones",
+    "brand": "HP",
+    "aggregates": {
+      "record_count": 10,
+      "average_price": 2966.77,
+      "lowest_price": 2944.42,
+      "highest_price": 2999.46,
+      "average_satisfaction": 2.8,
+      "low_satisfaction_count": 4,
+      "purchase_intent_yes_count": 3,
+      "purchase_intent_yes_percent": 30.0
+    },
+    "records": [
+      {
+        "product_id": "13350",
+        "price": 2999.46,
+        "satisfaction": 1,
+        "purchase_intent": "no",
+        "summary_context": "Product record: brand HP, category Smartphones, price 2999.46 in published currency units, customer satisfaction 1 out of 5."
+      },
+      {
+        "product_id": "14172",
+        "price": 2991.95,
+        "satisfaction": 3,
+        "purchase_intent": "yes",
+        "summary_context": "Product record: brand HP, category Smartphones, price 2991.95 in published currency units, customer satisfaction 3 out of 5."
+      },
+      {
+        "product_id": "9433",
+        "price": 2976.72,
+        "satisfaction": 2,
+        "purchase_intent": "no",
+        "summary_context": "Product record: brand HP, category Smartphones, price 2976.72 in published currency units, customer satisfaction 2 out of 5."
+      },
+      {
+        "product_id": "9922",
+        "price": 2973.29,
+        "satisfaction": 4,
+        "purchase_intent": "yes",
+        "summary_context": "Product record: brand HP, category Smartphones, price 2973.29 in published currency units, customer satisfaction 4 out of 5."
+      },
+      {
+        "product_id": "11169",
+        "price": 2962.17,
+        "satisfaction": 3,
+        "purchase_intent": "no",
+        "summary_context": "Product record: brand HP, category Smartphones, price 2962.17 in published currency units, customer satisfaction 3 out of 5."
+      },
+      {
+        "product_id": "11152",
+        "price": 2961.1,
+        "satisfaction": 3,
+        "purchase_intent": "no",
+        "summary_context": "Product record: brand HP, category Smartphones, price 2961.10 in published currency units, customer satisfaction 3 out of 5."
+      },
+      {
+        "product_id": "7203",
+        "price": 2957.93,
+        "satisfaction": 2,
+        "purchase_intent": "no",
+        "summary_context": "Product record: brand HP, category Smartphones, price 2957.93 in published currency units, customer satisfaction 2 out of 5."
+      },
+      {
+        "product_id": "5940",
+        "price": 2956.23,
+        "satisfaction": 5,
+        "purchase_intent": "no",
+        "summary_context": "Product record: brand HP, category Smartphones, price 2956.23 in published currency units, customer satisfaction 5 out of 5."
+      },
+      {
+        "product_id": "13842",
+        "price": 2944.44,
+        "satisfaction": 1,
+        "purchase_intent": "no",
+        "summary_context": "Product record: brand HP, category Smartphones, price 2944.44 in published currency units, customer satisfaction 1 out of 5."
+      },
+      {
+        "product_id": "9412",
+        "price": 2944.42,
+        "satisfaction": 4,
+        "purchase_intent": "yes",
+        "summary_context": "Product record: brand HP, category Smartphones, price 2944.42 in published currency units, customer satisfaction 4 out of 5."
+      }
+    ]
+  },
+  "summary": {
+    "key_findings": [
+      "The average satisfaction score for HP Smartphones is 2.8, indicating moderate customer satisfaction.",
+      "There are 4 records with low satisfaction scores (1 or 2), showing some customer dissatisfaction.",
+      "Only 30% of customers expressed purchase intent for these HP Smartphones, which is relatively low."
+    ],
+    "evidence_fields": [
+      {
+        "field": "record_count",
+        "value": 10
+      },
+      {
+        "field": "average_price",
+        "value": 2966.77
+      },
+      {
+        "field": "average_satisfaction",
+        "value": 2.8
+      },
+      {
+        "field": "low_satisfaction_count",
+        "value": 4
+      },
+      {
+        "field": "purchase_intent_yes_percent",
+        "value": 30
+      }
+    ],
+    "recommended_action": "Investigate the causes of low satisfaction and consider improvements to increase customer purchase intent for HP Smartphones."
+  }
+}
